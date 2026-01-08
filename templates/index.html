@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orçamento de Aluguel</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+  <main class="card">
+    <h1>Orçamento de Aluguel</h1>
+
+    <form method="POST" class="form">
+      <label>
+        Tipo de imóvel
+        <select name="tipo" required>
+          <option value="apartamento">Apartamento</option>
+          <option value="casa">Casa</option>
+          <option value="estudio">Estúdio</option>
+        </select>
+      </label>
+
+      <label>
+        Quartos (1 ou 2)
+        <input type="number" name="quartos" min="1" max="2" value="1" required>
+      </label>
+
+      <label class="inline">
+        <input type="checkbox" name="garagem">
+        Incluir garagem (apto/casa) + R$ 300,00
+      </label>
+
+      <label>
+        Vagas (apenas para estúdio)
+        <input type="number" name="vagas" min="0" value="0">
+      </label>
+
+      <label>
+        Possui crianças? (desconto só para apartamento sem crianças)
+        <select name="criancas" required>
+          <option value="sim">Sim</option>
+          <option value="nao">Não</option>
+        </select>
+      </label>
+
+      <label>
+        Parcelas do contrato (até 5)
+        <input type="number" name="parcelas_contrato" min="1" max="5" value="1" required>
+      </label>
+
+      <button type="submit">Calcular e gerar CSV</button>
+    </form>
+
+    {% if erro %}
+    <p class="msg erro">{{ erro }}</p>
+    {% endif %}
+
+    {% if resultado is not none %}
+    <section class="result">
+      <h2>Resultado</h2>
+      <p><strong>Aluguel mensal:</strong> R$ {{ "%.2f"|format(resultado) }}</p>
+      <p><strong>Contrato:</strong> R$ {{ "%.2f"|format(contrato_total) }}</p>
+      <p><strong>Parcelamento do contrato:</strong> {{ parcelas_contrato }}x de R$ {{ "%.2f"|format(parcela_contrato) }}
+      </p>
+
+      <a href="/download" class="download-btn">
+        Baixar CSV das parcelas
+      </a>
+    </section>
+    {% endif %}
+  </main>
+</body>
+</html>
